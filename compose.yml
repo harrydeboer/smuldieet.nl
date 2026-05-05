@@ -16,7 +16,7 @@ services:
     volumes:
       - ./log/apache2:/var/log/apache2
   database:
-    image: mysql:8.0.44
+    image: mysql:9.7.0
     container_name: smuldieet-database
     env_file: .env.local
     volumes:
