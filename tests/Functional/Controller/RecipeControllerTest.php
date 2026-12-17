@@ -25,6 +25,8 @@ class RecipeControllerTest extends AuthVerifiedWebTestCase
 
         $this->client->request('GET', '/uitloggen');
 
+        $this->client->request('GET', '/dagboek');
+
         $this->client->request('GET', '/recept/enkel/' . $recipePending->getId());
 
         $this->assertResponseStatusCodeSame(404);
@@ -32,9 +34,6 @@ class RecipeControllerTest extends AuthVerifiedWebTestCase
         $this->client->request('GET', '/recept/enkel/' . $recipeNotPending->getId());
 
         $this->assertResponseIsSuccessful();
-
-        static::tearDown();
-        $this->client = static::createClient();
 
         $this->client->loginUser($this->user);
 

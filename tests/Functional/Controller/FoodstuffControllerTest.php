@@ -46,6 +46,8 @@ class FoodstuffControllerTest extends AuthVerifiedWebTestCase
 
         $this->client->request('GET', '/uitloggen');
 
+        $this->client->request('GET', '/dagboek');
+
         $this->client->request('GET', '/voedingsmiddelen');
 
         $this->assertResponseIsSuccessful();
@@ -57,9 +59,6 @@ class FoodstuffControllerTest extends AuthVerifiedWebTestCase
         $this->client->request('GET', '/voedingsmiddel/enkel/' . $foodstuffAnonymous->getId());
 
         $this->assertResponseIsSuccessful();
-
-        static::tearDown();
-        $this->client = static::createClient();
 
         $this->client->loginUser($this->user);
 
