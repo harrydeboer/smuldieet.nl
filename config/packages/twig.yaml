@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 twig:
     file_name_pattern: '*.twig'
 
@@ -9,7 +10,6 @@ twig:
         decimals: 0
         decimal_point: ','
         thousands_separator: ''
-
 when@test:
     twig:
         strict_variables: true

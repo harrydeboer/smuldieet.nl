@@ -58,6 +58,9 @@ class FoodstuffControllerTest extends AuthVerifiedWebTestCase
 
         $this->assertResponseIsSuccessful();
 
+        static::tearDown();
+        $this->client = static::createClient();
+
         $this->client->loginUser($this->user);
 
         $this->client->xmlHttpRequest('GET', '/voedingsmiddel/zoeken/test2');

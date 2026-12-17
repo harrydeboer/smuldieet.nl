@@ -441,7 +441,7 @@ class Recipe implements DietInterface, UploadImageInterface
 
     public function setOccasion(?string $occasion): void
     {
-        if (!in_array($occasion, self::OCCASION)) {
+        if (!in_array($occasion, self::OCCASION) && !is_null($occasion)) {
             throw new InvalidArgumentException("Invalid occasion.");
         }
         $this->occasion = $occasion;

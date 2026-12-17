@@ -70,6 +70,9 @@ class RecipeControllerTest extends AuthVerifiedWebTestCase
 
         $this->assertResponseIsSuccessful();
 
+        static::tearDown();
+        $this->client = static::createClient();
+
         $this->client->loginUser($this->user);
 
         $crawler = $this->client->request('GET', '/gebruiker/recept/wijzig/' . $id);
